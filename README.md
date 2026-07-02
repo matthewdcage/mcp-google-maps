@@ -238,6 +238,36 @@ src/
 - Input validation using Zod schemas
 - Error handling and logging
 
+## Google Maps Scrape Pipeline (v0.1.0)
+
+Apify-aligned local scraper using **Places API (New)** — plan → approve → run with durable outputs.
+
+### MCP tools
+
+| Tool | Purpose |
+|------|---------|
+| `plan_google_maps_scrape` | Build scrape plan from Apify-shaped input |
+| `approve_google_maps_scrape` | User approval gate (confirmation token) |
+| `run_google_maps_scrape` | Execute approved plan |
+| `get_scrape_run` | Read run manifest |
+| `list_scrape_runs` | List runs from `runs-index.json` |
+
+### CLI
+
+```bash
+npm run scrape:plan -- config.json --out plans/my-plan.json
+npm run scrape:validate -- config.json
+npm run scrape:run -- plans/my-plan.json
+npm run scrape:run -- plans/my-plan.json --dry-run
+npm run scrape:export -- run-2026-07-03T06-45-00-brisbane-cafes
+```
+
+### Output
+
+Results land in `runs/run-{ISO}-{slug}/` with `manifest.json`, `config.applied.json`, `places.jsonl`, `places.csv`.
+
+Reference docs: `docs/reference/apify-crawler-google-places/`. Phase 2 browser scraper: `docs/PHASE-2-BROWSER-SCRAPER.md`.
+
 ## License
 
 MIT
@@ -262,7 +292,11 @@ If you have any questions or suggestions, feel free to reach out:
 
 ## Changelog
 
-### v0.0.19 (Latest)
+### v0.1.0
+
+- **Google Maps Scrape Pipeline**: Apify-aligned plan/approve/run tools, CLI scripts, durable JSONL/CSV outputs, Phase 1 Places API (New) engine.
+
+### v0.0.19
 
 - **New Places API Integration**: Updated to use Google's new Places API (New) instead of the legacy API to resolve HTTP 403 errors and ensure continued functionality.
 

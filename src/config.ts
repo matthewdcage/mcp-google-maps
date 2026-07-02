@@ -8,6 +8,11 @@ import { ReverseGeocode, ReverseGeocodeParams } from "./tools/maps/reverseGeocod
 import { DistanceMatrix, DistanceMatrixParams } from "./tools/maps/distanceMatrix.js";
 import { Directions, DirectionsParams } from "./tools/maps/directions.js";
 import { Elevation, ElevationParams } from "./tools/maps/elevation.js";
+import { PlanScrape, PlanScrapeParams } from "./tools/scrape/planScrape.js";
+import { ApproveScrape, ApproveScrapeParams } from "./tools/scrape/approveScrape.js";
+import { RunScrape, RunScrapeParams } from "./tools/scrape/runScrape.js";
+import { GetScrapeRun, GetScrapeRunParams } from "./tools/scrape/getScrapeRun.js";
+import { ListScrapeRuns, ListScrapeRunsParams } from "./tools/scrape/listScrapeRuns.js";
 interface ServerInstanceConfig {
   // Renamed from ServerConfig and modified
   name: string;
@@ -61,6 +66,36 @@ const serverConfigs: ServerInstanceConfig[] = [
         description: Elevation.DESCRIPTION,
         schema: Elevation.SCHEMA,
         action: (params: ElevationParams) => Elevation.ACTION(params),
+      },
+      {
+        name: PlanScrape.NAME,
+        description: PlanScrape.DESCRIPTION,
+        schema: PlanScrape.SCHEMA,
+        action: (params: PlanScrapeParams) => PlanScrape.ACTION(params),
+      },
+      {
+        name: ApproveScrape.NAME,
+        description: ApproveScrape.DESCRIPTION,
+        schema: ApproveScrape.SCHEMA,
+        action: (params: ApproveScrapeParams) => ApproveScrape.ACTION(params),
+      },
+      {
+        name: RunScrape.NAME,
+        description: RunScrape.DESCRIPTION,
+        schema: RunScrape.SCHEMA,
+        action: (params: RunScrapeParams) => RunScrape.ACTION(params),
+      },
+      {
+        name: GetScrapeRun.NAME,
+        description: GetScrapeRun.DESCRIPTION,
+        schema: GetScrapeRun.SCHEMA,
+        action: (params: GetScrapeRunParams) => GetScrapeRun.ACTION(params),
+      },
+      {
+        name: ListScrapeRuns.NAME,
+        description: ListScrapeRuns.DESCRIPTION,
+        schema: ListScrapeRuns.SCHEMA,
+        action: (params: ListScrapeRunsParams) => ListScrapeRuns.ACTION(params),
       },
     ],
   },

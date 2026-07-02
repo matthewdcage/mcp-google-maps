@@ -9,7 +9,7 @@ import { Logger } from "../index.js";
 import { ApiKeyManager } from "../utils/apiKeyManager.js";
 import { runWithContext } from "../utils/requestContext.js";
 
-const VERSION = "0.0.1";
+const VERSION = "0.1.0";
 
 // Define a structure for tool configurations
 export interface ToolConfig {

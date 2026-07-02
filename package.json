@@ -1,7 +1,7 @@
 {
   "name": "@cablate/mcp-google-map",
-  "version": "0.0.19",
-  "description": "Google Maps MCP server with streamable HTTP transport support for location services, geocoding, and navigation",
+  "version": "0.1.0",
+  "description": "Google Maps MCP server with Apify-aligned scrape pipeline, streamable HTTP transport, Places API (New), geocoding, and navigation",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -16,7 +16,13 @@
     "build": "tsup --dts",
     "start": "node dist/cli.js",
     "dev": "cross-env NODE_ENV=development tsup --watch",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "scrape:plan": "tsx scripts/scrape/plan.ts",
+    "scrape:validate": "tsx scripts/scrape/validate-plan.ts",
+    "scrape:preview": "tsx scripts/scrape/preview-plan.ts",
+    "scrape:run": "tsx scripts/scrape/run.ts",
+    "scrape:export": "tsx scripts/scrape/export.ts"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -36,13 +42,13 @@
   ],
   "author": "CabLate",
   "license": "MIT",
-  "homepage": "https://github.com/cablate/mcp-google-map#readme",
+  "homepage": "https://github.com/AI-Advantage/mcp-google-maps#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cablate/mcp-google-map.git"
+    "url": "git+https://github.com/AI-Advantage/mcp-google-maps.git"
   },
   "bugs": {
-    "url": "https://github.com/cablate/mcp-google-map/issues"
+    "url": "https://github.com/AI-Advantage/mcp-google-maps/issues"
   },
   "dependencies": {
     "@googlemaps/google-maps-services-js": "^3.4.0",
@@ -69,6 +75,7 @@
     "ts-jest": "^29.2.5",
     "tsup": "^8.4.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.6"
   }
 }

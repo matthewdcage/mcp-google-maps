@@ -3,3 +3,7 @@ node_modules/
 credentials.json
 .env
 .agents/*
+plans/*.json
+runs/run-*/
+runs-index.json
+!runs/.gitkeep
